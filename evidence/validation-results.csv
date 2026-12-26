@@ -1,0 +1,9 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input (output identical to input),exit 0 and 'Reloaded 24 records',exit 0: Loaded 24 records from data/practice-data.csv;Saved 24 records to output/inventory-saved.csv;Reloaded 24 records: all fields match,PASS,evidence/test-log.txt
+T02,Empty input,exit 1 and 'file is empty',exit 1: tests/synthetic-empty.csv: file is empty,PASS,evidence/test-log.txt
+T03,Negative quantity,exit 1 and 'quantity must be',exit 1: tests/synthetic-negative.csv:2: quantity must be a whole number from 0 to 1000000,PASS,evidence/test-log.txt
+T04,Missing input file,exit 1 and 'cannot open',exit 1: tests/does-not-exist.csv: cannot open: No such file or directory,PASS,evidence/test-log.txt
+T05,Missing value,exit 1 and 'quantity must be',exit 1: tests/synthetic-missing-value.csv:2: quantity must be a whole number from 0 to 1000000,PASS,evidence/test-log.txt
+T06,Duplicate item_id,exit 1 and 'duplicate item_id',exit 1: tests/synthetic-duplicate.csv:3: duplicate item_id ITEM-0001,PASS,evidence/test-log.txt
+T07,Line exceeds buffer,exit 1 and 'line too long',exit 1: tests/synthetic-long-line.csv:2: line too long,PASS,evidence/test-log.txt
+T08,Output cannot be made,exit 1 and 'cannot create',exit 1: no-such-dir/out.csv.tmp: cannot create: No such file or directory;Loaded 24 records from data/practice-data.csv,PASS,evidence/test-log.txt

@@ -1,0 +1,43 @@
+== T01 Normal input (output identical to input) [PASS]
+$ ./inventory data/practice-data.csv output/inventory-saved.csv
+Loaded 24 records from data/practice-data.csv
+Saved 24 records to output/inventory-saved.csv
+Reloaded 24 records: all fields match
+exit code: 0
+
+== T02 Empty input [PASS]
+$ ./inventory tests/synthetic-empty.csv output/t02.csv
+tests/synthetic-empty.csv: file is empty
+exit code: 1
+
+== T03 Negative quantity [PASS]
+$ ./inventory tests/synthetic-negative.csv output/t03.csv
+tests/synthetic-negative.csv:2: quantity must be a whole number from 0 to 1000000
+exit code: 1
+
+== T04 Missing input file [PASS]
+$ ./inventory tests/does-not-exist.csv output/t04.csv
+tests/does-not-exist.csv: cannot open: No such file or directory
+exit code: 1
+
+== T05 Missing value [PASS]
+$ ./inventory tests/synthetic-missing-value.csv output/t05.csv
+tests/synthetic-missing-value.csv:2: quantity must be a whole number from 0 to 1000000
+exit code: 1
+
+== T06 Duplicate item_id [PASS]
+$ ./inventory tests/synthetic-duplicate.csv output/t06.csv
+tests/synthetic-duplicate.csv:3: duplicate item_id ITEM-0001
+exit code: 1
+
+== T07 Line exceeds buffer [PASS]
+$ ./inventory tests/synthetic-long-line.csv output/t07.csv
+tests/synthetic-long-line.csv:2: line too long
+exit code: 1
+
+== T08 Output cannot be made [PASS]
+$ ./inventory data/practice-data.csv no-such-dir/out.csv
+no-such-dir/out.csv.tmp: cannot create: No such file or directory
+Loaded 24 records from data/practice-data.csv
+exit code: 1
+
